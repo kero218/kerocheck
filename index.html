@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KeroCheck</title>
+<meta name="claude:search" content="KeroCheck — сайт для проверки Minecraft на читы в духе HolyCheck. Тёмное мобильное меню, список программ для проверки, проверка .jar модов и советы по защите от RAT-файлов.">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#140d1f;--menu:#1b1b1b;--card:#1d1430;--text:#fff;--mute:#9a96a3;--accent:#9b5cff;--bad:#ff5470;--ok:#4ade9a;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #ffffff1a}
+button,.file{font:inherit;color:var(--text);background:var(--card);border:1px solid #ffffff1f;border-radius:12px;padding:10px 16px;cursor:pointer}
+nav{position:fixed;top:0;bottom:0;left:0;width:min(82vw,320px);background:var(--menu);padding:calc(28px + env(safe-area-inset-top,0px)) 18px env(safe-area-inset-bottom,0px);transform:translateX(-101%);visibility:hidden;transition:.2s;overflow:auto;z-index:2}
+nav.open{transform:none;visibility:visible;box-shadow:0 0 0 100vmax #0009}
+nav a{display:block;padding:13px 16px;border-radius:12px;color:var(--mute);text-decoration:none}
+nav a.on{background:#262626;color:#fff}
+main{max-width:640px;margin:auto;padding:20px 16px 40px}
+section{display:none}section.on{display:block}
+h1{font-size:2.4rem;margin:8px 0}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;margin:12px 0}
+.card h3{margin:0 0 4px}.card p{margin:4px 0;color:var(--mute)}
+a{color:#c4a1ff}
+.bad{color:var(--bad)}.ok{color:var(--ok)}
+li{margin-bottom:8px}
+input{display:none}.file{display:inline-block}
+</style>
+</head>
+<body>
+<header><button id="menu">☰ Меню</button><b>KeroCheck</b></header>
+<nav id="nav"><h2>Навигация</h2></nav>
+<main>
+<section data-t="🏠 Главная" id="home">
+<h1>KeroCheck</h1>
+<p>Проверь свою сборку и играй на сервере без читов.</p>
+<div class="card"><h3>Создатель kero_kills333</h3><p>Автор проекта KeroCheck</p></div>
+<div class="card"><h3>Проверка модов</h3><p>Выбери .jar файлы, и сайт поищет в них следы известных читов.</p><p><a href="#check">Проверить моды</a></p></div>
+</section>
+
+<section data-t="🗔 Программы" id="programs">
+<h2>Программы для проверки</h2>
+<p>Скачивай только с официальных сайтов.</p>
+<div class="card"><h3>Everything</h3><p>Быстрый поиск файлов на ПК.</p><a href="https://www.voidtools.com" target="_blank" rel="noopener">voidtools.com</a></div>
+<div class="card"><h3>System Informer</h3><p>Просмотр процессов и строк в памяти.</p><a href="https://systeminformer.sourceforge.io" target="_blank" rel="noopener">systeminformer.sourceforge.io</a></div>
+<div class="card"><h3>LastActivityView</h3><p>История запусков программ и файлов.</p><a href="https://www.nirsoft.net/utils/computer_activity_view.html" target="_blank" rel="noopener">nirsoft.net</a></div>
+<div class="card"><h3>Recaf</h3><p>Просмотр содержимого .jar файлов.</p><a href="https://github.com/Col-E/Recaf" target="_blank" rel="noopener">github.com/Col-E/Recaf</a></div>
+<div class="card"><h3>ShellBagsView</h3><p>ShellBag: какие папки открывались.</p><a href="https://www.nirsoft.net/utils/shell_bags_view.html" target="_blank" rel="noopener">Официальная страница</a></div>
+<div class="card"><h3>JournalTrace</h3><p>Журнал диска: удалённые и переименованные файлы.</p><a href="https://github.com/ponei/JournalTrace" target="_blank" rel="noopener">Официальная страница</a></div>
+<div class="card"><h3>BrowserDownloadsView</h3><p>История загрузок из браузеров.</p><a href="https://www.nirsoft.net/utils/web_browser_downloads_view.html" target="_blank" rel="noopener">Официальная страница</a></div>
+<div class="card"><h3>RecentFilesView</h3><p>Недавно открытые файлы.</p><a href="https://www.nirsoft.net/utils/recent_files_view.html" target="_blank" rel="noopener">Официальная страница</a></div>
+<div class="card"><h3>USBDriveLog</h3><p>Когда подключались и отключались флешки.</p><a href="https://www.nirsoft.net/utils/usb_drive_log.html" target="_blank" rel="noopener">Официальная страница</a></div>
+<div class="card"><h3>RegScanner</h3><p>Поиск по реестру Windows.</p><a href="https://www.nirsoft.net/utils/regscanner.html" target="_blank" rel="noopener">Официальная страница</a></div>
+</section>
+
+<section data-t="🔍 Проверка модов" id="check">
+<h2>Проверка модов</h2>
+<p>Файлы никуда не отправляются, проверка идёт на твоём устройстве.</p>
+<label class="file">Выбрать .jar<input type="file" id="files" accept=".jar" multiple></label>
+<div id="result" aria-live="polite"></div>
+</section>
+
+<section data-t="🧊 Модификации" id="mods">
+<h2>Модификации</h2>
+<div class="card"><h3 class="ok">Обычно разрешены</h3><p>Sodium, Lithium, Iris, OptiFine, Mod Menu</p></div>
+<div class="card"><h3 class="bad">Обычно запрещены</h3><p>Wurst, Meteor, Impact, LiquidBounce, X-Ray, автокликеры</p></div>
+<p>Правила у каждого сервера свои, сверься с ними перед игрой.</p>
+</section>
+
+<section data-t="📰 Новости" id="news">
+<h2>Новости</h2>
+<div class="card"><h3>KeroCheck открыт</h3><p>24 декабря 2026. Доступна первая версия проверки модов.</p></div>
+</section>
+
+<section data-t="👤 Персонал" id="staff">
+<h2>Персонал</h2>
+<div class="card"><h3>kero_kills333</h3><p>Создатель</p></div>
+</section>
+
+<section data-t="❓ Как удалить читы?" id="remove">
+<h2>Как удалить читы?</h2>
+<ol>
+<li>Закрой игру и лаунчер.</li>
+<li>Нажми Win+R, введи <b>%appdata%\.minecraft</b>.</li>
+<li>В папках <b>mods</b> и <b>versions</b> удали читы. У сторонних лаунчеров папка игры может быть другой.</li>
+<li>Проверь «Загрузки», Рабочий стол и корзину.</li>
+<li>Удали незнакомые программы и автокликеры, затем перезагрузи ПК.</li>
+</ol>
+<p>Если тебя уже вызвали на проверку, не удаляй ничего: на многих серверах это считается нарушением.</p>
+</section>
+
+<section data-t="🛡 RAT-Файл" id="rat">
+<h2>RAT-файл</h2>
+<p>RAT даёт чужому человеку доступ к твоему ПК и аккаунтам. Его часто прячут в «бесплатных читах» и «чекерах».</p>
+<div class="card"><h3 class="bad">Если ты запустил подозрительный файл</h3>
+<ol><li>Отключи интернет.</li><li>Проверь ПК антивирусом (например, полной проверкой Защитника Windows).</li><li>С другого устройства смени пароли, заверши все сессии и включи двухфакторную защиту.</li><li>Если заражение подтвердилось, надёжнее всего переустановить Windows.</li></ol></div>
+</section>
+</main>
+<script>
+const nav=document.getElementById('nav'),secs=[...document.querySelectorAll('section')];
+secs.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.dataset.t;a.onclick=()=>nav.classList.remove('open');nav.append(a)});
+function show(){const id=secs.some(s=>'#'+s.id===location.hash)?location.hash.slice(1):'home';secs.forEach(s=>s.classList.toggle('on',s.id===id));nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.hash==='#'+id));scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+document.getElementById('menu').onclick=e=>{e.stopPropagation();nav.classList.toggle('open')};
+document.addEventListener('click',e=>{if(!nav.contains(e.target))nav.classList.remove('open')});
+const bad=['wurst','meteorclient','meteor-client','liquidbounce','impactclient','aristois','killaura','aimassist','autoclicker','triggerbot','xray','freecam','baritone'];
+document.getElementById('files').onchange=async e=>{
+const out=document.getElementById('result');out.textContent='';
+for(const f of e.target.files){
+const card=document.createElement('div');card.className='card';out.append(card);
+const h=document.createElement('h3'),p=document.createElement('p');h.textContent=f.name;card.append(h,p);
+try{
+const text=(f.name+new TextDecoder('latin1').decode(await f.arrayBuffer())).toLowerCase();
+const hit=bad.filter(w=>text.includes(w));
+p.className=hit.length?'bad':'ok';
+p.textContent=hit.length?'Подозрительно: '+hit.join(', ')+'. Проверь файл вручную.':'Известных названий не найдено. Это не гарантия, что мод чистый.';
+}catch(err){p.textContent='Не удалось прочитать файл. Выбери его ещё раз.'}
+}
+e.target.value='';
+};
+</script>
+</body>
+</html>
