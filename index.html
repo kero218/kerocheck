@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>KeroCheck</title>
+<meta name="claude:search" content="KeroCheck — сайт для проверки Minecraft на читы в духе HolyCheck. Тёмное мобильное меню, список программ для проверки, проверка .jar модов и советы по защите от RAT-файлов.">
+<style>
+:root{box-sizing:border-box;color-scheme:dark;--bg:#140d1f;--menu:#1b1b1b;--card:#1d1430;--text:#fff;--mute:#9a96a3;--accent:#9b5cff;--bad:#ff5470;--ok:#4ade9a;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+*{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0)}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;border-bottom:1px solid #ffffff1a}
+button,.file{font:inherit;color:var(--text);background:var(--card);border:1px solid #ffffff1f;border-radius:12px;padding:10px 16px;cursor:pointer}
+nav{position:fixed;top:0;bottom:0;left:0;width:min(82vw,320px);background:var(--menu);padding:calc(28px + env(safe-area-inset-top,0px)) 18px env(safe-area-inset-bottom,0px);transform:translateX(-101%);visibility:hidden;transition:.2s;overflow:auto;z-index:2}
+nav.open{transform:none;visibility:visible;box-shadow:0 0 0 100vmax #0009}
+nav a{display:block;padding:13px 16px;border-radius:12px;color:var(--mute);text-decoration:none}
+nav a.on{background:#262626;color:#fff}
+main{max-width:640px;margin:auto;padding:20px 16px 40px}
+section{display:none}section.on{display:block}
+h1{font-size:2.4rem;margin:8px 0}
+.card{background:var(--card);border-radius:16px;padding:14px 16px;margin:12px 0}
+.card h3{margin:0 0 4px}.card p{margin:4px 0;color:var(--mute)}
+a{color:#c4a1ff}
+.bad{color:var(--bad)}.ok{color:var(--ok)}
+li{margin-bottom:8px}
+input{display:none}.file{display:inline-block}
+
+/* новогодняя тема */
+:root{--bg:#07142b;--menu:#0e1f1a;--card:#122647;--accent:#ffd36b}
+body{background:linear-gradient(#07142b,#0b2a3a) fixed}
+header{border-bottom:2px solid #c8323c}
+header b,h1,h2{color:var(--accent)}
+nav{border-right:2px solid #c8323c}
+nav a.on{background:#a8232f}
+.card{border:1px solid #ffffff22;border-top:4px solid #fff}
+a{color:#8fe3b0}
+.lights{display:flex;justify-content:space-around;border-top:2px solid #2f6b45}
+.lights i{width:9px;height:14px;border-radius:50%;background:#ff4d5e;animation:blink 1.4s infinite alternate}
+.lights i:nth-child(3n+2){background:#ffd36b;animation-delay:.5s}
+.lights i:nth-child(3n){background:#4ade9a;animation-delay:1s}
+@keyframes blink{to{opacity:.35}}
+.snow{position:fixed;top:-20px;color:#fff;opacity:.7;pointer-events:none;animation:fall linear infinite;z-index:1}
+@keyframes fall{to{transform:translate(30px,110vh)}}
+@media (prefers-reduced-motion:reduce){.snow{display:none}.lights i{animation:none}}
+button,.file,nav a{transition:transform .15s,box-shadow .15s,background .15s}
+button:hover,.file:hover{transform:translateY(-2px);box-shadow:0 6px 18px #ffd36b55}
+button:active,.file:active,nav a:active{transform:scale(.94)}
+nav a:hover{transform:translateX(6px)}
+.drop{border:2px dashed #ffd36b;border-radius:18px;padding:32px 16px;text-align:center;transition:.2s}
+.drop.over{background:#1d3b66;transform:scale(1.02)}
+@media (prefers-reduced-motion:reduce){button,.file,nav a,.drop{transition:none}}
+a.file{text-decoration:none;color:var(--accent);margin-right:10px}
+button,.file,nav a{position:relative;overflow:hidden;-webkit-tap-highlight-color:transparent}
+.pressed{transform:scale(.9)!important}
+.wave{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;background:#ffffff88;pointer-events:none;animation:wave .5s ease-out forwards}
+@keyframes wave{to{transform:scale(14);opacity:0}}
+@media (prefers-reduced-motion:reduce){.wave{display:none}}
+.q{white-space:pre-wrap;word-break:break-all;max-height:140px;overflow:auto;font-size:12px;user-select:all}
+</style>
+</head>
+<body>
+<header><button id="menu">☰ Меню</button><b>🎄 KeroCheck</b></header>
+<div class="lights" aria-hidden="true"></div>
+<nav id="nav"><h2>Навигация</h2></nav>
+<main>
+<section data-t="🏠 Главная" id="home">
+<h1>🎅 KeroCheck</h1>
+<div class="card"><h3>🎁 С наступающим 2027 годом!</h3><p>Честной игры и побед без читов.</p></div>
+<p>Проверь свою сборку и играй на сервере без читов.</p>
+<div class="card"><h3>Создатель kero_kills333</h3><p>Автор проекта KeroCheck</p></div>
+<div class="card"><h3>Проверка модов</h3><p>Выбери .jar файлы, и сайт поищет в них следы известных читов.</p><p><a href="#check">Проверить моды</a></p></div>
+</section>
+
+<section data-t="🗔 Программы" id="programs">
+<h2>Программы для проверки</h2>
+<p>Кнопка «Скачать» берёт файл сразу у разработчика. Программы только для Windows. Если скачивание не началось, открой официальную страницу.</p>
+<div class="card"><h3>Everything</h3><p>Быстрый поиск файлов на ПК.</p><a href="https://www.voidtools.com" target="_blank" rel="noopener">voidtools.com</a></div>
+<div class="card"><h3>System Informer</h3><p>Просмотр процессов и строк в памяти.</p><a href="https://systeminformer.sourceforge.io" target="_blank" rel="noopener">systeminformer.sourceforge.io</a></div>
+<div class="card"><h3>LastActivityView</h3><p>История запусков программ и файлов.</p><a class="file" href="https://www.nirsoft.net/utils/lastactivityview.zip" rel="noreferrer">⬇ Скачать</a> <a href="https://www.nirsoft.net/utils/computer_activity_view.html" target="_blank" rel="noopener">nirsoft.net</a></div>
+<div class="card"><h3>Recaf</h3><p>Просмотр содержимого .jar файлов.</p><a href="https://github.com/Col-E/Recaf" target="_blank" rel="noopener">github.com/Col-E/Recaf</a></div>
+<div class="card"><h3>ShellBagsView</h3><p>ShellBag: какие папки открывались.</p><a class="file" href="https://www.nirsoft.net/utils/shellbagsview.zip" rel="noreferrer">⬇ Скачать</a> <a href="https://www.nirsoft.net/utils/shell_bags_view.html" target="_blank" rel="noopener">Официальная страница</a></div>
+<div class="card"><h3>JournalTrace</h3><p>Журнал диска: удалённые и переименованные файлы.</p><a class="file" href="https://github.com/ponei/JournalTrace/releases/download/1.0/JournalTrace.exe" rel="noreferrer">⬇ Скачать</a> <a href="https://github.com/ponei/JournalTrace" target="_blank" rel="noopener">Официальная страница</a></div>
+<div class="card"><h3>BrowserDownloadsView</h3><p>История загрузок из браузеров.</p><a class="file" href="https://www.nirsoft.net/utils/browserdownloadsview-x64.zip" rel="noreferrer">⬇ Скачать</a> <a href="https://www.nirsoft.net/utils/web_browser_downloads_view.html" target="_blank" rel="noopener">Официальная страница</a></div>
+<div class="card"><h3>RecentFilesView</h3><p>Недавно открытые файлы.</p><a class="file" href="https://www.nirsoft.net/utils/recentfilesview.zip" rel="noreferrer">⬇ Скачать</a> <a href="https://www.nirsoft.net/utils/recent_files_view.html" target="_blank" rel="noopener">Официальная страница</a></div>
+<div class="card"><h3>USBDriveLog</h3><p>Когда подключались и отключались флешки.</p><a class="file" href="https://www.nirsoft.net/utils/usbdrivelog.zip" rel="noreferrer">⬇ Скачать</a> <a href="https://www.nirsoft.net/utils/usb_drive_log.html" target="_blank" rel="noopener">Официальная страница</a></div>
+<div class="card"><h3>RegScanner</h3><p>Поиск по реестру Windows.</p><a class="file" href="https://www.nirsoft.net/utils/regscanner-x64.zip" rel="noreferrer">⬇ Скачать</a> <a href="https://www.nirsoft.net/utils/regscanner.html" target="_blank" rel="noopener">Официальная страница</a></div>
+</section>
+
+<section data-t="🔍 Проверка модов" id="check">
+<h2>Проверка модов</h2>
+<p>Файлы никуда не отправляются, проверка идёт на твоём устройстве.</p>
+<div class="drop" id="drop"><p>📦 Перетащи сюда моды (.jar), можно сразу много.<br>Или вставь скопированный файл (Ctrl+V).</p><label class="file">Выбрать .jar<input type="file" id="files" accept=".jar" multiple></label></div>
+<p id="count" aria-live="polite"></p>
+<div id="result" aria-live="polite"></div>
+</section>
+
+<section data-t="🧊 Модификации" id="mods">
+<h2>Модификации</h2>
+<div class="card"><h3 class="ok">Обычно разрешены</h3><p>Sodium, Lithium, Iris, OptiFine, Mod Menu</p></div>
+<div class="card"><h3 class="bad">Обычно запрещены</h3><p>Wurst, Meteor, Impact, LiquidBounce, X-Ray, автокликеры</p></div>
+<p>Правила у каждого сервера свои, сверься с ними перед игрой.</p>
+</section>
+
+<section data-t="📰 Новости" id="news">
+<h2>Новости</h2>
+<p>Запросы для Everything: скопируй и вставь в строку поиска. Совпадение по названию ещё не доказывает читы, каждый файл проверяй вручную.</p>
+<div class="card"><h3>Поиск по названиям</h3><pre class="q">nursultan|baritone|"deltaloader"|"deltaclient"|"wexside"|xameleon|takker|"newlauncher"|troxill|nemezida|doomsday|thunderhack|wisefolder|"venusfr"|.faker|vec.dll|cleancut|wildclient|SwingThroughGrass|viabackwards|viaforge|viaproxy|vialoader|viamcp|"akrien"|"dreampool"|"norules"|"invmove"|"impactclient"|richclient|rusherhack|inventory_walk|evaware|aimbot|celestial|calestial|celka|expensive|neverhook|excellent|"venusfr"|wurst|bleachhack|aristois|huzuni|skillclient|liquidbounce|nurik|minced|deadcode|konas|nightware|extazyy|troxil|antileak|arbuz|.akr|dauntiblyat|rename_me_please|fuzeclient|double_hotbar|smart_moving|savesearcher|topkautobuy|topkaautobuy|tweakeroolibrarian_trade_finder|sacurachorusfind|entity_outliner|DiamondSim|ForgeHax|clientcommands|CutThrough|Control-Tweaks|minced|fsutil.exe-|hideme.exe|shellbag_analyzer_cleaner.ini|catlavan|deadcode|haruka|dreampool|norules|zeusclient|richclient|ghost_client|rusherhack|moonhack|ricardo|extazyy|troxill|antileak|takker|fuzeclient|wisefolder|netlimiter|USBOblivion.exe|hakari|hush|rogalik|vortexclient|caballeta|xray|aristoris|x-ray|entity_xray|invtweaks|zamorozka|vape|konas|"ghost_client"|".flauncher"|clean-main|exire|"rockstarclient"|Blast3x|Javalin|quickclient|quick|meow|monoton|dimasik|dimasikclient|weaver|weaverclient|PolyakDLC|DLC|ExosWare|ExosWareclient|launcher|Sk3dGuard|dickclient|divan|divanclient</pre><button class="copy">📋 Копировать</button></div>
+<div class="card"><h3>Поиск .exe и .jar (regex)</h3><pre class="q">ext:exe;jar regex:(?i)(shellbag|impact|wurst|bleach[-_]?hack|aristois|huzuni|skill[-_]?client|nodus|inertia|ares|sigma|meteor|atomic|zamorozka|liquid[-_]?bounce|nurik|nursultan|celestial|calestial|celka|expensive|neverhook|excellent|wexside|wild|minced|deadcode|akrien|jigsaw|future|jessica|dreampool|vape|infinity|squad|no[-_]?rules|konas|zeus[-_]?client|rich[-_]?client|ghost[-_]?client|rusher[-_]?hack|thunder[-_]?hack|moon[-_]?hack|winner|nova|exire|doomsday|nightware|ricardo|extazyy|troxill|arbuz|dauntiblyat|rename[-_]?me[-_]?please|edit[-_]?me|takker|faker|xameleon|fuze[-_]?client|wise[-_]?folder|net[-_]?limiter|feather|delta|eclipse|venus|jex|hakari|hush|hach|rogalik|catlavan|haruka|wissend|fluger|sperma|vortex|newcode|astra|britva|bariton|bot|player|freecam|bedrock|hotbar|swap|chest|gumball|tweak|entity|viabackwards|viaforge|viaproxy|hitbox|elytra|xaero|through|mob|auto|place|health|inventory|x[-_]?ray|clean[-_]?cut|smart[-_]?moving|save[-_]?searcher|world[-_]?downloader|trade[-_]?finder|chorus[-_]?find|inv[-_]?move|chunk[-_]?copy|seed[-_]?cracker|diamond[-_]?sim|forge[-_]?hax|step[-_]?up|client[-_]?commands|camera[-_]?utils|cheat[-_]?utils|universal[-_]?mod|swing[-_]?through[-_]?grass|shift[\s_-]?tap|aim[\s_-]?assistance|grass[\s_-]?pas|motor[\s_-]?assistance|player[\s_-]?highlighter|slippery[\s_-]?mod|entity-outliner|elytraswapperplusclient|chest[\s_-]?esp|armor[\s_-]?hot[\s_-]?swap|fallen|aurora|wine[\s_-]?launcher|sh[\s_-]?project|trigger[\s_-]?bot|collapse|melonity|blessed|zachot[\s_-]?po[\s_-]?angl[\s_-]?8[\s_-]?klass|creator1171|Spawner[\s_-]?Locator)</pre><button class="copy">📋 Копировать</button></div>
+<div class="card"><h3>KeroCheck открыт</h3><p>24 декабря 2026. Доступна первая версия проверки модов.</p></div>
+</section>
+
+<section data-t="👤 Персонал" id="staff">
+<h2>Персонал</h2>
+<div class="card"><h3>kero_kills333</h3><p>Создатель</p></div>
+</section>
+
+<section data-t="❓ Как удалить читы?" id="remove">
+<h2>Как удалить читы?</h2>
+<ol>
+<li>Закрой игру и лаунчер.</li>
+<li>Нажми Win+R, введи <b>%appdata%\.minecraft</b>.</li>
+<li>В папках <b>mods</b> и <b>versions</b> удали читы. У сторонних лаунчеров папка игры может быть другой.</li>
+<li>Проверь «Загрузки», Рабочий стол и корзину.</li>
+<li>Удали незнакомые программы и автокликеры, затем перезагрузи ПК.</li>
+</ol>
+<p>Если тебя уже вызвали на проверку, не удаляй ничего: на многих серверах это считается нарушением.</p>
+</section>
+
+<section data-t="🛡 RAT-Файл" id="rat">
+<h2>RAT-файл</h2>
+<p>RAT даёт чужому человеку доступ к твоему ПК и аккаунтам. Его часто прячут в «бесплатных читах» и «чекерах».</p>
+<div class="card"><h3 class="bad">Если ты запустил подозрительный файл</h3>
+<ol><li>Отключи интернет.</li><li>Проверь ПК антивирусом (например, полной проверкой Защитника Windows).</li><li>С другого устройства смени пароли, заверши все сессии и включи двухфакторную защиту.</li><li>Если заражение подтвердилось, надёжнее всего переустановить Windows.</li></ol></div>
+</section>
+</main>
+<script>
+const nav=document.getElementById('nav'),secs=[...document.querySelectorAll('section')];
+secs.forEach(s=>{const a=document.createElement('a');a.href='#'+s.id;a.textContent=s.dataset.t;a.onclick=()=>nav.classList.remove('open');nav.append(a)});
+function show(){const id=secs.some(s=>'#'+s.id===location.hash)?location.hash.slice(1):'home';secs.forEach(s=>s.classList.toggle('on',s.id===id));nav.querySelectorAll('a').forEach(a=>a.classList.toggle('on',a.hash==='#'+id));scrollTo(0,0)}
+addEventListener('hashchange',show);show();
+document.getElementById('menu').onclick=e=>{e.stopPropagation();nav.classList.toggle('open')};
+document.addEventListener('click',e=>{if(!nav.contains(e.target))nav.classList.remove('open')});
+const bad=['wurst','meteorclient','meteor-client','liquidbounce','impactclient','aristois','killaura','aimassist','autoclicker','triggerbot','xray','freecam','baritone'];
+async function check(list){
+const jars=[...list].filter(f=>f.name.toLowerCase().endsWith('.jar'));
+const count=document.getElementById('count');
+if(!jars.length){count.textContent='Здесь нужны файлы .jar';return}
+count.textContent='Проверяю: '+jars.length;
+const out=document.getElementById('result');out.textContent='';
+for(const f of jars){
+const card=document.createElement('div');card.className='card';out.append(card);
+const h=document.createElement('h3'),p=document.createElement('p');h.textContent=f.name;card.append(h,p);
+try{
+const text=(f.name+new TextDecoder('latin1').decode(await f.arrayBuffer())).toLowerCase();
+const hit=bad.filter(w=>text.includes(w));
+p.className=hit.length?'bad':'ok';
+p.textContent=hit.length?'Подозрительно: '+hit.join(', ')+'. Проверь файл вручную.':'Известных названий не найдено. Это не гарантия, что мод чистый.';
+}catch(err){p.textContent='Не удалось прочитать файл. Выбери его ещё раз.'}
+}
+count.textContent='Проверено файлов: '+jars.length;
+}
+document.getElementById('files').onchange=e=>{check([...e.target.files]);e.target.value=''};
+const drop=document.getElementById('drop');
+['dragover','drop'].forEach(t=>addEventListener(t,e=>e.preventDefault()));
+drop.ondragover=()=>drop.classList.add('over');
+drop.ondragleave=e=>{if(!drop.contains(e.relatedTarget))drop.classList.remove('over')};
+drop.ondrop=e=>{drop.classList.remove('over');check(e.dataTransfer.files)};
+addEventListener('paste',e=>{if(location.hash==='#check'&&e.clipboardData.files.length)check(e.clipboardData.files)});
+
+const lights=document.querySelector('.lights');
+for(let i=0;i<14;i++)lights.append(document.createElement('i'));
+for(let i=0;i<30;i++){const f=document.createElement('span');f.className='snow';f.textContent='❄';f.style.cssText=`left:${Math.random()*92}vw;font-size:${8+Math.random()*12}px;animation-duration:${7+Math.random()*9}s;animation-delay:-${Math.random()*16}s`;document.body.append(f)}
+addEventListener('pointerdown',e=>{
+const b=e.target.closest('button,.file,nav a');if(!b)return;
+const r=b.getBoundingClientRect(),w=document.createElement('span');
+w.className='wave';w.style.left=e.clientX-r.left+'px';w.style.top=e.clientY-r.top+'px';
+b.append(w);b.classList.add('pressed');
+setTimeout(()=>b.classList.remove('pressed'),150);setTimeout(()=>w.remove(),500);
+});
+addEventListener('click',async e=>{
+const b=e.target.closest('.copy');if(!b)return;
+const q=b.previousElementSibling;
+try{await navigator.clipboard.writeText(q.textContent);b.textContent='✅ Скопировано'}
+catch(err){getSelection().selectAllChildren(q);b.textContent='Текст выделен, скопируй вручную'}
+});
+</script>
+</body>
+</html>
